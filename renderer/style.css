@@ -1,0 +1,690 @@
+/* ===== Global Theme ===== */
+body {
+    font-family: 'Poppins', 'Segoe UI', sans-serif;
+    background: linear-gradient(180deg, #e6f0ff 0%, #ffffff 100%);
+    color: #001f4d;
+    margin: 0;
+    padding: 0;
+}
+
+/* ===== Header ===== */
+header {
+    background-color: #001f4d;
+    color: white;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px 20px;
+}
+
+header .logo {
+    font-size: 1.6em;
+    font-weight: 600;
+}
+
+nav button {
+    margin-left: 10px;
+    padding: 5px 15px;
+    font-size: 1em;
+    border: none;
+    border-radius: 6px;
+    background-color: #004080;
+    color: white;
+    cursor: pointer;
+    transition: background-color 0.3s, color 0.3s;
+}
+
+nav button.active, nav button:hover {
+    background-color: #66b2ff;
+    color: #001f4d;
+}
+
+/* ===== Footer ===== */
+footer {
+    position: fixed;
+    bottom: 0;
+    width: 100%;
+    background-color: #001f4d;
+    color: white;
+    text-align: center;
+    padding: 10px 0;
+}
+
+/* ===== Fixed Main Content for Dashboard & About ===== */
+.dashboard-main, .about-main {
+    height: calc(100vh - 60px); /* full page minus header+footer */
+    overflow: hidden;
+    padding: 20px;
+    box-sizing: border-box;
+}
+
+/* ===== Dashboard Sections ===== */
+.welcome-section {
+    text-align: center;
+    margin-bottom: 25px;
+}
+
+.welcome-section h1 {
+    font-size: 2.5em;
+    font-weight: 700;
+    margin-bottom: 12px;
+}
+
+.welcome-section .tagline {
+    font-size: 1.2em;
+    font-style: italic;
+    color: #004080;
+    margin-bottom: 10px;
+}
+
+.features-container {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    flex-wrap: wrap;
+    margin-bottom: 20px;
+}
+
+.features-box {
+    border: 2px solid #66b2ff;
+    border-radius: 15px;
+    padding: 15px;
+    background-color: #e6f0ff;
+    width: 200px;
+    text-align: center;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+    transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.features-box:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 12px 28px rgba(0,0,0,0.25);
+}
+
+.features-box .icon {
+    font-size: 2.8em;
+    margin-bottom: 8px;
+}
+
+.features-box h2 {
+    margin-bottom: 6px;
+    font-weight: 600;
+}
+
+.features-box p {
+    font-size: 0.95em;
+    line-height: 1.4;
+}
+
+.dashboard-buttons {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+}
+
+.dashboard-buttons button {
+    font-size: 1.1em;
+    padding: 8px 20px;
+    border-radius: 12px;
+    border: none;
+    transition: transform 0.3s, background-color 0.3s, box-shadow 0.3s;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.15);
+    background-color: #001f4d;
+    color: #ffffff;
+    cursor: pointer;
+}
+
+.dashboard-buttons button:hover {
+    transform: scale(1.1);
+    background-color: #66b2ff;
+    color: #001f4d;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.25);
+}
+
+/* ===== About page styling ===== */
+.about-main h1 {
+    font-size: 2em;
+    text-align: center;
+    margin-bottom: 15px;
+}
+
+.about-main p, .about-main ul {
+    font-size: 1em;
+    line-height: 1.5;
+    margin-bottom: 12px;
+}
+
+.about-main ul li {
+    margin-bottom: 6px;
+}
+
+/* ===== Responsive ===== */
+@media (max-width: 768px) {
+    header {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    nav button {
+        margin: 5px 5px 0 0;
+    }
+
+    .welcome-section h1 {
+        font-size: 1.8em;
+    }
+
+    .features-box {
+        width: 80%;
+    }
+
+    .dashboard-buttons button {
+        font-size: 1em;
+        padding: 6px 16px;
+    }
+}
+
+/* ===== Surah List Page ===== */
+.surah-list-main {
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    min-height: calc(100vh - 80px);
+    box-sizing: border-box;
+}
+
+.surah-list-main h1 {
+    color: #001f4d;
+    font-size: 2em;
+    margin-bottom: 20px;
+    text-align: center;
+}
+
+.search-container {
+    margin-bottom: 20px;
+    width: 80%;
+    max-width: 500px;
+}
+
+.search-container input {
+    width: 100%;
+    padding: 10px 15px;
+    font-size: 1em;
+    border-radius: 10px;
+    border: 2px solid #66b2ff;
+    outline: none;
+}
+
+.search-container input:focus {
+    border-color: #004080;
+    box-shadow: 0 0 5px rgba(0,64,128,0.5);
+}
+
+/* ===== Surah List Cards ===== */
+.surah-list-container {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    width: 80%;
+    max-width: 700px;
+    overflow-y: auto;
+    padding-right: 5px; /* space for scrollbar */
+    max-height: calc(100vh - 200px); /* adjustable scroll height */
+}
+
+.surah-card {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background-color: #e6f0ff;
+    border-radius: 12px;
+    padding: 12px 15px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.surah-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 18px rgba(0,0,0,0.2);
+}
+
+.surah-card h2 {
+    font-size: 1.1em;
+    color: #001f4d;
+    margin: 0;
+}
+
+.surah-card button {
+    padding: 6px 14px;
+    border-radius: 8px;
+    border: none;
+    background-color: #001f4d;
+    color: white;
+    cursor: pointer;
+    font-size: 0.95em;
+    transition: background-color 0.3s, transform 0.2s;
+}
+
+.surah-card button:hover {
+    background-color: #66b2ff;
+    color: #001f4d;
+    transform: scale(1.05);
+}
+/* ===== Surah Info inside card ===== */
+.surah-info {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.surah-info h2 {
+    font-size: 1.1em;
+    color: #001f4d;
+    margin: 0;
+}
+
+.surah-info p {
+    font-size: 0.9em;
+    color: #004080;
+    margin: 0;
+}
+/* ===== Scrollbar Style ===== */
+.surah-list-container::-webkit-scrollbar {
+    width: 8px;
+}
+
+.surah-list-container::-webkit-scrollbar-track {
+    background: #f1f1f1;
+    border-radius: 4px;
+}
+
+.surah-list-container::-webkit-scrollbar-thumb {
+    background: #66b2ff;
+    border-radius: 4px;
+}
+
+.surah-list-container::-webkit-scrollbar-thumb:hover {
+    background: #004080;
+}
+
+/* =========================
+   Quran System - Surah Detail CSS
+   ========================= */
+
+/* ===== Global Theme ===== */
+body {
+  font-family: 'Segoe UI', sans-serif;
+  background-color: #f5f9ff;
+  color: #0b1a45;
+  margin: 0;
+  padding: 0;
+}
+
+header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px 30px;
+  background-color: #001f4d; /* navy blue */
+  color: #fff;
+}
+
+header .logo {
+  font-size: 1.5rem;
+  font-weight: bold;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+header nav button {
+  margin-left: 15px;
+  padding: 8px 14px;
+  font-size: 0.95rem;
+  background-color: #003366;
+  color: #fff;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+header nav button:hover,
+header nav button.active {
+  background-color: #0055aa;
+}
+
+/* ===== Main Content ===== */
+main.surah-detail-main {
+  max-width: 1000px;
+  margin: 30px auto;
+  padding: 0 20px;
+}
+
+/* Heading Surah */
+#surahTitle {
+  text-align: center;
+  font-size: 2rem;
+  font-weight: 700;
+  margin-bottom: 20px;
+  color: #001f4d;
+}
+
+/* ===== Reflection Box ===== */
+.reflection-box {
+  background-color: #e6f0ff;
+  border: 2px solid #003366;
+  border-radius: 12px;
+  padding: 20px;
+  margin-bottom: 25px;
+  box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+}
+
+.reflection-box h2 {
+  margin-top: 0;
+  color: #001f4d;
+}
+
+.reflection-box label {
+  display: block;
+  margin: 10px 0 4px;
+  font-weight: 600;
+}
+
+.reflection-box input[type="text"],
+.reflection-box input[type="date"],
+.reflection-box textarea {
+  width: 100%;
+  padding: 8px 10px;
+  border: 1px solid #003366;
+  border-radius: 6px;
+  font-size: 0.95rem;
+  box-sizing: border-box;
+}
+
+.reflection-box textarea {
+  resize: vertical;
+}
+
+.reflection-box button {
+  margin-top: 12px;
+  padding: 10px 18px;
+  background-color: #001f4d;
+  color: #fff;
+  font-size: 1rem;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.reflection-box button:hover {
+  background-color: #003366;
+}
+
+/* ===== Full Surah Audio ===== */
+.full-surah-audio {
+  text-align: center;
+  margin-bottom: 25px;
+}
+
+.full-surah-audio button {
+  background-color: #0055aa;
+  color: #fff;
+  padding: 12px 24px;
+  border-radius: 10px;
+  border: none;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.full-surah-audio button:hover {
+  background-color: #0077dd;
+}
+
+/* ===== Ayahs Container ===== */
+#ayahsContainer {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+/* Individual Ayah */
+.ayah {
+  background-color: #f0f8ff;
+  border-left: 5px solid #001f4d;
+  border-radius: 8px;
+  padding: 14px 18px;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+}
+
+.ayah-number {
+  font-weight: 700;
+  color: #001f4d;
+  margin-bottom: 6px;
+}
+
+.ayah-text {
+  font-family: 'Scheherazade', 'Amiri', 'Lateef', 'Arial', sans-serif;
+  font-size: 1.25rem;
+  text-align: right;
+  line-height: 2;
+  direction: rtl;
+  margin-bottom: 8px;
+  color: #0b1a45;
+}
+
+.ayah-translation {
+  font-size: 1rem;
+  font-style: italic;
+  color: #003366;
+  margin-bottom: 8px;
+}
+
+.ayah audio {
+  width: 100%;
+  margin-top: 5px;
+}
+
+/* ===== Footer ===== */
+footer {
+  text-align: center;
+  padding: 12px;
+  background-color: #001f4d;
+  color: #fff;
+  position: fixed;
+  bottom: 0;
+  width: 100%;
+  font-size: 0.9rem;
+}
+/* =========================
+🌙 My Journal Page CSS
+========================= */
+
+/* ===== Global Style ===== */
+body {
+font-family: 'Segoe UI', sans-serif;
+margin: 0;
+padding: 0;
+background-color: #f5f9ff;
+color: #0b1a45;
+}
+
+header {
+display: flex;
+justify-content: space-between;
+align-items: center;
+background-color: #0b1a45;
+padding: 0.8rem 2rem;
+color: #fff;
+}
+
+header .logo {
+font-size: 1.5rem;
+font-weight: bold;
+}
+
+header nav button {
+background: none;
+border: none;
+color: #fff;
+margin-left: 1rem;
+cursor: pointer;
+font-size: 1rem;
+padding: 0.3rem 0.6rem;
+transition: all 0.2s ease-in-out;
+}
+
+header nav button:hover {
+background-color: #1c2a70;
+border-radius: 5px;
+}
+
+header nav button.active {
+border-bottom: 2px solid #ffd700;
+}
+
+main {
+max-width: 900px;
+margin: 2rem auto;
+padding: 0 1rem;
+}
+
+main h1 {
+text-align: center;
+font-size: 2rem;
+margin-bottom: 2rem;
+color: #0b1a45;
+}
+
+/* ===== Journal Container ===== */
+#journalContainer {
+display: flex;
+flex-direction: column;
+gap: 1.5rem;
+max-height: 70vh;
+overflow-y: auto;
+padding-right: 0.5rem;
+}
+
+/* ===== Single Journal Entry ===== */
+.journal-entry {
+background-color: #ffffff;
+padding: 1rem 1.2rem;
+border-radius: 12px;
+box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+transition: transform 0.2s ease;
+}
+
+.journal-entry:hover {
+transform: translateY(-3px);
+}
+
+.journal-entry p {
+margin: 0.3rem 0;
+font-size: 1rem;
+}
+
+.journal-entry strong {
+color: #0b1a45;
+}
+
+.journal-entry button {
+margin-top: 0.5rem;
+margin-right: 0.5rem;
+padding: 0.3rem 0.6rem;
+border: none;
+border-radius: 6px;
+cursor: pointer;
+font-size: 0.9rem;
+transition: all 0.2s ease-in-out;
+}
+
+.journal-entry button.editBtn {
+background-color: #1c2a70;
+color: #fff;
+}
+
+.journal-entry button.editBtn:hover {
+background-color: #344bb5;
+}
+
+.journal-entry button.deleteBtn {
+background-color: #e63946;
+color: #fff;
+}
+
+.journal-entry button.deleteBtn:hover {
+background-color: #ff4c61;
+}
+
+/* ===== Footer ===== */
+footer {
+text-align: center;
+padding: 1rem 0;
+background-color: #0b1a45;
+color: #fff;
+margin-top: 2rem;
+font-size: 0.9rem;
+}
+
+/* ===== Scrollbar Customization ===== */
+#journalContainer::-webkit-scrollbar {
+width: 8px;
+}
+
+#journalContainer::-webkit-scrollbar-thumb {
+background-color: #0b1a45;
+border-radius: 4px;
+}
+
+#journalContainer::-webkit-scrollbar-track {
+background-color: #e0e0e0;
+}
+/* ===== About Page Styling ===== */
+.about-container {
+  max-width: 850px;
+  margin: 60px auto;
+  background: #ffffff;
+  padding: 40px 60px;
+  border-radius: 15px;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+  animation: fadeIn 0.8s ease;
+}
+
+.about-container h1 {
+  color: #2d5a4a;
+  text-align: center;
+  margin-bottom: 10px;
+  font-size: 2rem;
+}
+
+.about-container h2 {
+  color: #3c7a62;
+  margin-top: 30px;
+  font-size: 1.3rem;
+}
+
+.about-container p {
+  color: #444;
+  line-height: 1.8;
+  text-align: justify;
+  font-size: 1rem;
+}
+
+.about-container ul {
+  margin-top: 10px;
+  padding-left: 20px;
+  line-height: 1.8;
+  color: #444;
+}
+
+.about-container li::marker {
+  color: #3c7a62;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
